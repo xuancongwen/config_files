@@ -1,0 +1,27 @@
+#!/bin/bash
+# Override of Omarchy's screensaver: endless Matrix rain (no logo/text), instead of a random effect.
+# Rain time is 24h, so the text in ~/.config/omarchy/branding/screensaver.txt is never revealed.
+# Runs the packaged script with one edit so upstream fixes still apply.
+# Found first via the PATH entry added in ~/.config/hypr/hyprland.lua.
+
+original="${OMARCHY_PATH:-/usr/share/omarchy}/bin/omarchy-screensaver"
+script=$(sed 's/ --random-effect / /; s/--no-restore-cursor &$/--no-restore-cursor matrix --rain-time 86400 \&/' "$original")
+
+# If upstream changed the ttfx line, fall back to the stock (random) screensaver.
+if [[ $script != *"--no-restore-cursor matrix --rain-time 86400 &"* ]]; then
+  exec "$original" "$@"
+fi
+
+# Run the edited script from a file, not `bash -c "$script"`: with -c the whole script text
+# (which contains "org.omarchy.screensaver") lands in argv, so the script's own
+# `pkill -f '[o]rg.omarchy.screensaver'` on exit matches itself, re-fires its SIGTERM trap,
+# and recurses until bash overflows its stack and segfaults.
+# Write to a temp file and rename it into place so per-monitor instances launched together
+# never read a half-written file. The path must not contain "org.omarchy.screensaver".
+runtime="${XDG_RUNTIME_DIR:-/tmp}"
+target="$runtime/omarchy-screensaver-matrix"
+tmp=$(mktemp "$runtime/omarchy-screensaver-matrix.XXXXXX")
+printf '%s\n' "$script" >"$tmp"
+mv -f "$tmp" "$target"
+
+exec bash "$target" "$@"

@@ -1,0 +1,6 @@
+# Gaming extras (Steam itself is installed via `omarchy install gaming steam`,
+# which picks the right lib32 drivers for the GPU)
+gamemode
+lib32-gamemode
+mangohud
+lib32-mangohud

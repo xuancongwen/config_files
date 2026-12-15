@@ -1,0 +1,20 @@
+# CLI and dev tools (official repos)
+github-cli
+tig
+neovim
+wget
+nmap
+bind
+xmlstarlet
+deno
+go
+yarn
+cmake
+ruby-irb
+freerdp
+xterm
+vulkan-tools
+ydotool
+wl-clip-persist
+hyprshot
+libqalculate

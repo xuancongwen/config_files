@@ -1,0 +1,4 @@
+# Local LLMs on an AMD GPU (7900 XTX = gfx1100, supported by ROCm).
+# The laptop uses CUDA builds (ollama + llama-cpp/ggml-cuda); these are the AMD equivalents.
+# For llama.cpp on AMD, consider the AUR's llama.cpp-vulkan or llama.cpp-hip.
+ollama-rocm

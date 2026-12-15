@@ -1,0 +1,42 @@
+# Ghostty config -- ported from wezterm.lua
+# Location: ~/.config/ghostty/config  (also read from
+# ~/Library/Application Support/com.mitchellh.ghostty/config on macOS)
+# Check it with: ghostty +validate-config
+
+# --- Theme: Catppuccin Macchiato on true black ---------------------------
+theme = Catppuccin Macchiato
+background = 000000
+# ANSI black is real black (matches base.ansi[1] in the wezterm config)
+palette = 0=#000000
+# Bright black stays readable for comments / dim text
+palette = 8=#5b6078
+
+# --- Font ----------------------------------------------------------------
+font-family = Cascadia Code NF
+# If Medium doesn't take effect, run `ghostty +list-fonts | grep -i cascadia`
+# and use the exact style name it prints (or delete this line).
+font-style = Medium
+font-size = 10
+
+# --- Window --------------------------------------------------------------
+# Equivalent of window_decorations = "RESIZE": no title bar, still resizable.
+macos-titlebar-style = hidden
+
+# Wezterm used 0.5 cell of padding. Ghostty pads in points; ~8pt is about
+# half a cell at 14pt.
+window-padding-x = 8
+window-padding-y = 8
+# Splits leftover pixels evenly so the grid stays centered
+# (like window_content_alignment = Center).
+window-padding-balance = true
+
+# Optional frosted-glass look from earlier (uncomment to use). Opacity also
+# affects any per-host tint, so leave it off for solid black.
+# background-opacity = 0.92
+# background-blur-radius = 20
+
+# --- Clipboard -----------------------------------------------------------
+# Match Omarchy's defaults: Shift+Insert pastes the clipboard (not the primary
+# selection). Needed by Omarchy's Super+V universal paste and Voxtype paste mode.
+keybind = shift+insert=paste_from_clipboard
+keybind = control+insert=copy_to_clipboard

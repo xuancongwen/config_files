@@ -1,0 +1,3 @@
+# Extra fonts
+ttf-cascadia-mono-nerd
+noto-fonts-extra

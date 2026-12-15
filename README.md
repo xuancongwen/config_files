@@ -1,0 +1,82 @@
+# Personal Config Files
+
+Just a collection of config files so I never have to regenerate this shit again.
+
+This repo replicates my **Omarchy** desktop (look, feel, keybindings, and main
+software choices) on a fresh install. It holds only what I changed from
+Omarchy's defaults, so Omarchy updates can keep improving everything else.
+
+## New machine
+
+```bash
+gh repo clone xuancongwen/config_files ~/Development/config_files
+cd ~/Development/config_files
+./install.sh --dry-run   # preview
+./install.sh             # asks before each optional step (--yes to accept all)
+```
+
+Then log out and back in.
+
+`install.sh` is safe to re-run. Before replacing an existing file that differs
+from the repo copy, it backs it up as `<file>.bak.<timestamp>`.
+
+## What it sets up
+
+**Software choices** (via `omarchy install …` / `omarchy default …`)
+
+| Role          | Choice                                       |
+| ------------- | -------------------------------------------- |
+| Terminal      | Ghostty                                      |
+| Browser       | Brave                                        |
+| Editor        | Neovim (LazyVim)                             |
+| Coding agent  | Claude Code (`~/.config/omarchy/defaults/agent`) |
+| Theme         | Ethereal, `2-meadow.jpg` background          |
+| Optional      | Steam, Dropbox, Tailscale, omamail bar plugin |
+
+**Packages**: `packages/*.txt`, one group per file. You get a y/N for each
+group. `aur.txt` goes through `omarchy pkg aur add`, everything else through
+`omarchy pkg add`.
+
+**Config** (`home/` mirrors `$HOME`):
+
+| File | What |
+| ---- | ---- |
+| `.config/hypr/looknfeel.lua` | Scrolling layout, 2px gaps, 4px borders, rounding 6, all windows fully opaque |
+| `.config/hypr/input.lua` | Caps Lock → Ctrl, fast key repeat (40/250), flat mouse accel, clickfinger touchpad |
+| `.config/hypr/bindings.lua` | Super+Shift+E → omamail; unbinds the Super+Shift web-app/app launchers I don't use |
+| `.config/hypr/hyprland.lua` | Stock, plus puts `~/.local/share/omarchy-overrides/bin` first on PATH |
+| `.local/share/omarchy-overrides/bin/omarchy-screensaver` | Screensaver override: endless Matrix rain |
+| `.config/omarchy/shell.json` | Bar layout: omamail, Tailscale, Dropbox widgets, battery %; lock after 5 min, idle screensaver off |
+| `.config/omarchy/branding/` | Custom About logo and screensaver text |
+| `.config/ghostty/config` | Catppuccin Macchiato on true black, Cascadia Code NF 10pt Medium, padding 8 |
+| `.config/tmux/tmux.conf` | Omarchy tmux, plus Alt+h/j/k/l pane navigation and OSC 52 clipboard |
+| `.config/herdr/config.toml` | Onboarding off, symbol status indicators |
+| `.config/nvim/` | Relative line numbers and format-on-save on; no neo-tree extra |
+| `.config/mise/config.toml` | node, rust, bun, gh, claude, codex, gemini, pi |
+| `.config/bash/personal.bash` | `vim=nvim`, per-host SSH background colors, mise-aware self-update wrappers. Sourced from `~/.bashrc` |
+| `.gitconfig`, `.XCompose` | Git identity and aliases; Compose shortcuts for name/email |
+
+## Keeping it in sync
+
+After changing something on a machine (by hand or through Omarchy's menus):
+
+```bash
+scripts/capture.sh   # copies the live files back into home/ and shows git diff --stat
+git diff             # review: drop anything machine-specific
+git commit -am "…" && git push
+```
+
+## What's left out (machine-specific)
+
+On purpose, these are not in the repo. They belong to the ASUS ROG laptop
+(AMD iGPU + NVIDIA dGPU):
+
+- `hypr/monitors.lua`: monitor layout, dGPU render selection, `GDK_SCALE=1`.
+  Configure per machine (`hyprctl monitors all`).
+- Koorui monitor wake binding (`koorui-wake`), Brave/Chromium NVIDIA/VA-API flags,
+  the `~/.local/bin/brave` wrapper.
+- Packages: CUDA/cuDNN, `ggml-cuda`, `nvidia-prime`, `supergfxctl`, `switcheroo-control`,
+  `rog-control-center`, GRUB/os-prober/sbctl/efibootmgr, microcode.
+- Voxtype config (pinned to GPU #1, post-processes through a local dev checkout).
+- EasyEffects presets, btop (only version churn), Claude Code settings, opencode
+  (points at a LAN Ollama host).

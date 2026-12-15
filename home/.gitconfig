@@ -1,0 +1,12 @@
+[user]
+	name = Sam Wen
+	email = sam@samwen.com
+[alias]
+	co = checkout
+	br = branch
+	st = status
+	show = show --stat
+[pull]
+	rebase = true
+[init]
+	defaultBranch = master
