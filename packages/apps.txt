@@ -2,4 +2,3 @@
 voxtype-bin
 proton-vpn-gtk-app
 proton-vpn-cli
-godot

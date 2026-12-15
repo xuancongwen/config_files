@@ -12,7 +12,6 @@ yarn
 cmake
 ruby-irb
 freerdp
-xterm
 vulkan-tools
 ydotool
 wl-clip-persist
