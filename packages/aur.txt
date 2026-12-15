@@ -1,6 +1,5 @@
 # AUR packages (installed with `omarchy pkg aur add`)
 makemkv
-opencode-beta
 superseedr
 tintin
 kuro-appimage

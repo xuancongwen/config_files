@@ -92,7 +92,14 @@ fi
 if omarchy pkg missing tailscale && ask "Install Tailscale (needs sudo, opens login)?"; then
   run omarchy install service tailscale
 fi
-if [[ ! -d ~/.config/omarchy/plugins/omamail ]] && ask "Install the omamail bar plugin (Super+Shift+E)?"; then
+# Omamail is a standalone app since 0.13 (Super+M opens it); the plugin is only
+# its bar envelope. The app installs into ~/.local and updates itself.
+if [[ ! -x ~/.local/share/omamail/Omamail/Omamail ]] && ask "Install the Omamail mail app (Super+M)?"; then
+  run omarchy pkg add webkitgtk-6.0
+  run sh -c 'curl -fsSL https://huacnlee.github.io/omamail/install.sh | sh'
+  echo "  Then in Omamail: Settings > Default mail client > Set as default (mailto links, Super+Shift+E)."
+fi
+if [[ ! -d ~/.config/omarchy/plugins/omamail ]] && ask "Install the Omamail bar plugin?"; then
   run omarchy plugin add https://github.com/huacnlee/omamail.git --enable --yes
 fi
 

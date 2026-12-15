@@ -89,5 +89,8 @@
     "screensaver": 0
   },
   "plugins": [],
-  "version": 1
+  "version": 1,
+  "dock": {
+    "visibility": "off"
+  }
 }

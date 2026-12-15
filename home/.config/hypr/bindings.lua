@@ -21,8 +21,8 @@
 -- o.bind("SUPER + SPACE", "Omarchy menu", "omarchy-menu toggle root")
 
 -- Binding overrides
-hl.unbind("SUPER + SHIFT + E")
-o.bind("SUPER + SHIFT + E", "Email", "omarchy-shell shell toggle omamail '{}'")
+-- Super+Shift+E and Super+Shift+Alt+E come from Omamail's managed block at the
+-- end (Omamail > Settings > Default mail client > Set as default).
 
 -- Dictation toggle on Ctrl+Super+X (replaces the Agents panel binding),
 -- through whichever backend Omarchy has set (Voxtype).

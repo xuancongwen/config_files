@@ -31,7 +31,7 @@ from the repo copy, it backs it up as `<file>.bak.<timestamp>`.
 | Editor        | Neovim (LazyVim)                             |
 | Coding agent  | Claude Code (`~/.config/omarchy/defaults/agent`) |
 | Theme         | Ethereal, `2-meadow.jpg` background          |
-| Optional      | Steam, Dropbox, Tailscale, omamail bar plugin |
+| Optional      | Steam, Dropbox, Tailscale, Omamail app and bar plugin |
 
 **Packages**: `packages/*.txt`, one group per file. You get a y/N for each
 group. `aur.txt` goes through `omarchy pkg aur add`, everything else through
@@ -43,10 +43,10 @@ group. `aur.txt` goes through `omarchy pkg aur add`, everything else through
 | ---- | ---- |
 | `.config/hypr/looknfeel.lua` | Scrolling layout, 2px gaps, 4px borders, rounding 6, all windows fully opaque |
 | `.config/hypr/input.lua` | Caps Lock → Ctrl, fast key repeat (40/250), flat mouse accel, clickfinger touchpad |
-| `.config/hypr/bindings.lua` | Super+B → browser, Super+M → Omamail (replaces minimize), Super+N → Obsidian; Super+Shift+E → omamail; Ctrl+Super+X → toggle dictation; unbinds the Super+Shift web-app/app launchers I don't use |
+| `.config/hypr/bindings.lua` | Super+B → browser, Super+M → Omamail (replaces minimize), Super+N → Obsidian; Ctrl+Super+X → toggle dictation; unbinds the Super+Shift web-app/app launchers I don't use |
 | `.config/hypr/hyprland.lua` | Stock, plus puts `~/.local/share/omarchy-overrides/bin` first on PATH |
 | `.local/share/omarchy-overrides/bin/omarchy-screensaver` | Screensaver override: endless Matrix rain |
-| `.config/omarchy/shell.json` | Bar layout: omamail, Tailscale, Dropbox widgets, battery %; lock after 5 min, idle screensaver off |
+| `.config/omarchy/shell.json` | Bar layout: omamail, Tailscale, Dropbox widgets, battery %; dock off; lock after 5 min, idle screensaver off |
 | `.config/omarchy/branding/` | Custom About logo and screensaver text |
 | `.config/ghostty/config` | Catppuccin Macchiato on true black, Cascadia Code NF 10pt Medium, padding 8 |
 | `.config/tmux/tmux.conf` | Omarchy tmux, plus Alt+h/j/k/l pane navigation and OSC 52 clipboard |
@@ -56,6 +56,11 @@ group. `aur.txt` goes through `omarchy pkg aur add`, everything else through
 | `.config/bash/personal.bash` | `vim=nvim`, per-host SSH background colors, mise-aware self-update wrappers. Sourced from `~/.bashrc` |
 | `.gitconfig`, `.XCompose` | Git identity and aliases; Compose shortcuts for name/email |
 | `.config/wireplumber/wireplumber.conf.d/pupgsis-t12-soft-volume.conf` | PUPGSIS T12 only: software volume (see below) |
+
+**Manual step after install**: in Omamail, Settings → Default mail client →
+Set as default. It makes Omamail open `mailto:` links and appends a managed
+block to `bindings.lua` for Super+Shift+E (open) and Super+Shift+Alt+E (new
+message). Leave that block in when capturing.
 
 **Device-specific fixes** (`system/` mirrors `/`, installed with sudo after a y/N):
 
@@ -95,5 +100,4 @@ On purpose, these are not in the repo. They belong to the ASUS ROG laptop
 - Packages: CUDA/cuDNN, `ggml-cuda`, `nvidia-prime`, `supergfxctl`, `switcheroo-control`,
   `rog-control-center`, GRUB/os-prober/sbctl/efibootmgr, microcode.
 - Voxtype config (pinned to GPU #1, post-processes through a local dev checkout).
-- EasyEffects presets, btop (only version churn), Claude Code settings, opencode
-  (points at a LAN Ollama host).
+- btop (only version churn), Claude Code settings.

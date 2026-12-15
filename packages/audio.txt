@@ -1,8 +1,0 @@
-# EasyEffects + LV2 plugin packs, PipeWire patchbay
-easyeffects
-lsp-plugins
-calf
-mda.lv2
-zam-plugins
-qpwgraph
-alsa-tools
