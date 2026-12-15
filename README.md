@@ -78,6 +78,20 @@ These match one piece of hardware each and do nothing on a machine without it.
 
   Check it: `amixer -c T12 cget numid=4` should print `values=4096,4096`.
 
+- **HKC G2741L monitor** (4K 160 Hz, FreeSync Premium). Its EDID is version
+  1.3 with the 48-160 Hz range marked "default GTF" and no continuous-frequency
+  flag, so the Linux AMD driver finds no FreeSync range over DisplayPort
+  (`vrr_range` 0-0, `vrrCapable: no`) even with FreeSync on in the monitor's
+  menu. Windows reads it from AMD's own EDID block, so it works there.
+  `system/usr/lib/firmware/edid/hkc-g2741l-freesync.bin` is the monitor's own
+  EDID with five bytes changed: version 1.4, "range limits only", continuous
+  frequency, 10-bit DisplayPort input, and the checksum. `install.sh` installs
+  it only when a G2741L is connected, on the port it is plugged into, adds it
+  to the initramfs (`system/etc/mkinitcpio.conf.d/edid-hkc-g2741l.conf`) and
+  sets the `edid` kernel parameter group.
+  - Check it: `hyprctl monitors | grep vrrCapable` should print `yes`.
+  - Undo: `sudo omarchy-boot-cmdline unset edid && sudo omarchy-boot-rebuild`.
+
 ## Keeping it in sync
 
 After changing something on a machine (by hand or through Omarchy's menus):

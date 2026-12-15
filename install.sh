@@ -121,6 +121,29 @@ if ! cmp -s "$REPO/system/$pupgsis_rule" "/$pupgsis_rule" &&
   run sudo udevadm trigger --action=add --subsystem-match=sound
 fi
 
+# HKC G2741L monitor: its EDID 1.3 hides the FreeSync range from the Linux AMD
+# driver over DisplayPort, so VRR never turns on. Load a corrected EDID
+# (EDID 1.4, range limits only, continuous frequency, 10-bit DisplayPort) at
+# boot on whichever port the monitor is plugged into. Undo:
+#   sudo omarchy-boot-cmdline unset edid && sudo omarchy-boot-rebuild
+hkc_edid=usr/lib/firmware/edid/hkc-g2741l-freesync.bin
+hkc_port=""
+for edid in /sys/class/drm/card*-*/edid; do
+  if grep -a -q G2741L "$edid" 2>/dev/null; then
+    hkc_port=$(basename "$(dirname "$edid")")
+    hkc_port=${hkc_port#card*-}
+    break
+  fi
+done
+if [[ -n $hkc_port ]] && ! cmp -s "$REPO/system/$hkc_edid" "/$hkc_edid" &&
+  ask "Install the HKC G2741L FreeSync EDID fix on $hkc_port (boot setting, needs sudo)?"; then
+  run sudo install -D -m 0644 "$REPO/system/$hkc_edid" "/$hkc_edid"
+  run sudo install -D -m 0644 "$REPO/system/etc/mkinitcpio.conf.d/edid-hkc-g2741l.conf" \
+    /etc/mkinitcpio.conf.d/edid-hkc-g2741l.conf
+  run sudo omarchy-boot-cmdline set edid "drm.edid_firmware=$hkc_port:edid/hkc-g2741l-freesync.bin"
+  run sudo omarchy-boot-rebuild
+fi
+
 # ---------------------------------------------------------------------------
 # Dotfiles go in after the installers above, which may write their own
 # default configs (ghostty, shell.json).
