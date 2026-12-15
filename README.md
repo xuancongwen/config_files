@@ -55,6 +55,23 @@ group. `aur.txt` goes through `omarchy pkg aur add`, everything else through
 | `.config/mise/config.toml` | node, rust, bun, gh, claude, codex, gemini, pi |
 | `.config/bash/personal.bash` | `vim=nvim`, per-host SSH background colors, mise-aware self-update wrappers. Sourced from `~/.bashrc` |
 | `.gitconfig`, `.XCompose` | Git identity and aliases; Compose shortcuts for name/email |
+| `.config/wireplumber/wireplumber.conf.d/pupgsis-t12-soft-volume.conf` | PUPGSIS T12 only: software volume (see below) |
+
+**Device-specific fixes** (`system/` mirrors `/`, installed with sudo after a y/N):
+
+These match one piece of hardware each and do nothing on a machine without it.
+
+- **Mvsilicon PUPGSIS T12** (XLR mic + audio out interface on the KVM; shows
+  up as USB `1235:0003`, the ID of a Novation RemoteSL, so some tools call it
+  "RemoteSL + ZeroSL"). Its USB volume control misreports its range (4096
+  steps as 0 to +16 dB), so Linux leaves the hardware playback level at 0 and
+  nothing is audible even with the system volume up. Two parts:
+  - `system/etc/udev/rules.d/90-pupgsis-t12-volume.rules` raises the hardware
+    level to full every time it connects, including each KVM switch.
+  - The WirePlumber rule above makes PipeWire use software volume for it, so
+    changing the volume never pushes the hardware level back to 0.
+
+  Check it: `amixer -c T12 cget numid=4` should print `values=4096,4096`.
 
 ## Keeping it in sync
 

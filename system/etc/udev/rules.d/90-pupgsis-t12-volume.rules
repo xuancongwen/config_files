@@ -1,0 +1,5 @@
+# Mvsilicon PUPGSIS T12: set the hardware playback volume to full on plug-in
+# (KVM switches replug it). Its volume control misreports its range, so
+# PipeWire uses software volume for it instead
+# (~/.config/wireplumber/wireplumber.conf.d/pupgsis-t12-soft-volume.conf).
+ACTION=="add", SUBSYSTEM=="sound", KERNEL=="controlC*", ATTRS{idVendor}=="1235", ATTRS{idProduct}=="0003", ATTRS{manufacturer}=="Mvsilicon", ATTRS{product}=="PUPGSIS T12", RUN+="/usr/bin/amixer -q -c %n cset numid=4 4096,4096"

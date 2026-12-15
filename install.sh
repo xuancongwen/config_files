@@ -97,6 +97,24 @@ if [[ ! -d ~/.config/omarchy/plugins/omamail ]] && ask "Install the omamail bar 
 fi
 
 # ---------------------------------------------------------------------------
+# Device-specific fixes. Each matches only its device, so it is harmless on a
+# machine without it, but it writes outside $HOME and needs sudo.
+say "Device-specific fixes"
+
+# Mvsilicon PUPGSIS T12 (XLR mic + audio out interface, behind the KVM): its
+# USB volume control misreports its range, so Linux leaves the hardware level
+# at 0 and playback is silent. The udev rule raises it to full on every
+# connect; the WirePlumber rule (home/.config/wireplumber/...) keeps PipeWire
+# on software volume so it never lowers it again.
+pupgsis_rule=etc/udev/rules.d/90-pupgsis-t12-volume.rules
+if ! cmp -s "$REPO/system/$pupgsis_rule" "/$pupgsis_rule" &&
+  ask "Install the PUPGSIS T12 audio interface volume fix (udev rule, needs sudo)?"; then
+  run sudo install -m 0644 "$REPO/system/$pupgsis_rule" "/$pupgsis_rule"
+  run sudo udevadm control --reload
+  run sudo udevadm trigger --action=add --subsystem-match=sound
+fi
+
+# ---------------------------------------------------------------------------
 # Dotfiles go in after the installers above, which may write their own
 # default configs (ghostty, shell.json).
 say "Config files"
