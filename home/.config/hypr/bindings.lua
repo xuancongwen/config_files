@@ -24,6 +24,12 @@
 hl.unbind("SUPER + SHIFT + E")
 o.bind("SUPER + SHIFT + E", "Email", "omarchy-shell shell toggle omamail '{}'")
 
+-- Dictation toggle on Ctrl+Super+X (replaces the Agents panel binding),
+-- through whichever backend Omarchy has set (Voxtype).
+if o.dictation_installed() then
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+end
+
 -- Remove unused binds
 hl.unbind("SUPER + SHIFT + B")
 hl.unbind("SUPER + SHIFT + ALT + B")
