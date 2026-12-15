@@ -43,7 +43,7 @@ group. `aur.txt` goes through `omarchy pkg aur add`, everything else through
 | ---- | ---- |
 | `.config/hypr/looknfeel.lua` | Scrolling layout, 2px gaps, 4px borders, rounding 6, all windows fully opaque |
 | `.config/hypr/input.lua` | Caps Lock → Ctrl, fast key repeat (40/250), flat mouse accel, clickfinger touchpad |
-| `.config/hypr/bindings.lua` | Super+Shift+E → omamail; Ctrl+Super+X → toggle dictation; unbinds the Super+Shift web-app/app launchers I don't use |
+| `.config/hypr/bindings.lua` | Super+B → browser, Super+M → Omamail (replaces minimize), Super+N → Obsidian; Super+Shift+E → omamail; Ctrl+Super+X → toggle dictation; unbinds the Super+Shift web-app/app launchers I don't use |
 | `.config/hypr/hyprland.lua` | Stock, plus puts `~/.local/share/omarchy-overrides/bin` first on PATH |
 | `.local/share/omarchy-overrides/bin/omarchy-screensaver` | Screensaver override: endless Matrix rain |
 | `.config/omarchy/shell.json` | Bar layout: omamail, Tailscale, Dropbox widgets, battery %; lock after 5 min, idle screensaver off |

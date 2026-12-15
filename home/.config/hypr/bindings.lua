@@ -30,6 +30,11 @@ if o.dictation_installed() then
   o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
 end
 
+-- App keys: focus the app if it's open, otherwise launch it.
+o.bind("SUPER + B", "Browser", { omarchy = "browser" })
+o.rebind("SUPER + M", "Omamail", { launch = "gtk-launch dev.huacnlee.omamail", focus = "^dev\\.huacnlee\\.omamail$" })
+o.bind("SUPER + N", "Obsidian", { launch = "obsidian", focus = "^obsidian$" })
+
 -- Remove unused binds
 hl.unbind("SUPER + SHIFT + B")
 hl.unbind("SUPER + SHIFT + ALT + B")
