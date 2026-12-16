@@ -46,7 +46,7 @@ group. `aur.txt` goes through `omarchy pkg aur add`, everything else through
 | `.config/hypr/bindings.lua` | Super+B → browser, Super+M → Omamail (replaces minimize), Super+N → Obsidian; Ctrl+Super+X → toggle dictation; unbinds the Super+Shift web-app/app launchers I don't use |
 | `.config/hypr/hyprland.lua` | Stock, plus puts `~/.local/share/omarchy-overrides/bin` first on PATH |
 | `.local/share/omarchy-overrides/bin/omarchy-screensaver` | Screensaver override: endless Matrix rain |
-| `.config/omarchy/shell.json` | Bar layout: omamail, Tailscale, Dropbox widgets, battery %; dock off; lock after 5 min, idle screensaver off |
+| `.config/omarchy/shell.json` | Bar layout: omamail, Tailscale, Dropbox widgets, battery %, indicators beside the clock always shown; dock off; lock after 5 min, idle screensaver off |
 | `.config/omarchy/branding/` | Custom About logo and screensaver text |
 | `.config/ghostty/config` | Catppuccin Macchiato on true black, Cascadia Code NF 10pt Medium, padding 8 |
 | `.config/tmux/tmux.conf` | Omarchy tmux, plus Alt+h/j/k/l pane navigation and OSC 52 clipboard |

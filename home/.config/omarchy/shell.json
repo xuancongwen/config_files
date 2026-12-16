@@ -4,7 +4,8 @@
     "layout": {
       "center": [
         {
-          "id": "omarchy.indicators"
+          "id": "omarchy.indicators",
+          "alwaysShow": true
         },
         {
           "format": "dddd HH:mm",
